@@ -12,7 +12,7 @@ Google officially offers this feature on Pixel Watch 2 and later when paired wit
 
 - Built-in Google Clock alarm sync on a non-Pixel Android phone.
 - Original Google Clock interface on both devices.
-- Existing full-screen watch alarm controls, subject to Android background launch restrictions and an additional watch permission.
+- Watch alarm notifications and optional full-screen watch alarm controls.
 - No root required; installation uses Android's normal APK installation mechanisms and ADB.
 - Patched Clock can coexist with the original Clock on both devices.
 
@@ -44,11 +44,13 @@ Download both components from the **same release**.
 
 | File | Purpose |
 | --- | --- |
-| [Clock-Phone.zip](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.0/Clock-Phone.zip) | Android phone (base APK + xxhdpi split APK) |
-| [Clock-Watch.apk](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.0/Clock-Watch.apk) | Pixel Watch |
-| [SHA256SUMS](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.0/SHA256SUMS) | Download integrity checks |
+| [Clock-Phone.zip](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.1/Clock-Phone.zip) | Android phone (base APK + xxhdpi split APK) |
+| [Clock-Watch.apk](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.1/Clock-Watch.apk) | Pixel Watch |
+| [SHA256SUMS](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.1/SHA256SUMS) | Download integrity checks |
 
-[All releases](https://github.com/liongalahad/clock-sync-patches/releases) · Current documented release: v0.1.0
+[All releases](https://github.com/liongalahad/clock-sync-patches/releases) · Current documented release: v0.1.1
+
+Already using v0.1.0? Install the new watch APK over your existing patched watch app to keep its alarms. Both releases use the same signing certificate. The phone ZIP is identical, so you can keep the phone app installed.
 
 Verify the SHA-256 checksums before extracting the phone ZIP. For example, on Linux use `sha256sum -c SHA256SUMS` with both downloads in the same directory; on Windows use `Get-FileHash -Algorithm SHA256` on each downloaded file and compare the results with SHA256SUMS.
 
@@ -114,13 +116,13 @@ Replace all placeholders with the values shown on your devices. The pairing port
 
 1. Open the patched Alarm app on the watch. Starting with v0.1.1, it asks once when notification access is missing. Tap **Allow** in the Android dialog to enable Clock notifications. If you dismiss or decline the prompt, or use the v0.1.0 watch APK, enable notifications for the patched Alarm app in the watch's app notification settings.
 2. In the patched phone Clock, open **Settings → Alarms → Alarm sync**, select your watch and confirm sync.
-3. For automatic full-screen alarm controls, follow the permission instructions below.
-4. Create a new test alarm on the patched phone Clock. Verify that it appears on the watch, rings, opens the alarm screen when due, and that Stop works. Test Snooze separately.
+3. If you want the full-screen alarm controls to open automatically, follow the optional permission instructions below.
+4. Create a new test alarm on the patched phone Clock. Verify that it appears on the watch and rings. At alarm time, check the controls in the notification or on the full-screen alarm screen, depending on your setup. Verify Stop and Snooze in separate tests.
 5. Before disabling the original app, recreate any essential alarms and verify the replacement. Also test alarm editing, deletion, and dismissal from each device if you rely on those behaviours.
 
-### Enable full-screen alarm controls
+### Optional full-screen alarm controls
 
-On the tested watch, the verified method is to grant the patched Clock **display over other apps** using watch-side ADB:
+The watch uses its alarm notification and playback when **display over other apps** is off. Turning that access on lets the patched Clock also request the automatic full-screen alarm activity. On the tested watch, use watch-side ADB:
 
 ```sh
 adb -s WATCH_SERIAL shell cmd appops set --user 0 dev.codex.clocklab SYSTEM_ALERT_WINDOW allow
@@ -128,6 +130,13 @@ adb -s WATCH_SERIAL shell cmd appops get --user 0 dev.codex.clocklab SYSTEM_ALER
 ```
 
 This permission allows an app to draw over other apps. Grant it only to a build you trust. Wear Installer 2 can install the APK, but its ability to grant this app-op has not been tested. Android's background activity launch rules may still affect full-screen behaviour.
+
+To turn off automatic full-screen launch and keep the notification controls, run:
+
+```sh
+adb -s WATCH_SERIAL shell cmd appops set --user 0 dev.codex.clocklab SYSTEM_ALERT_WINDOW ignore
+adb -s WATCH_SERIAL shell cmd appops get --user 0 dev.codex.clocklab SYSTEM_ALERT_WINDOW
+```
 
 [Android background activity launch rules](https://developer.android.com/guide/components/activities/secure-bal)
 
@@ -201,7 +210,7 @@ export CLOCK_KEY_ALIAS=clock-release
 ./scripts/build.sh phone-base.apk phone-xxhdpi.apk watch-base.apk out
 ```
 
-The phone preparation changes the eligibility supplier for this exact build and renames selected app identifiers. The Wear OS preparation renames matching identifiers and applies the alarm launch, playback, and dismissal changes. Source changes are in `scripts/` and `patches/`.
+The phone preparation changes the eligibility supplier for this exact build and renames selected app identifiers. The Wear OS preparation renames matching identifiers and applies the alarm launch, playback, dismissal and notification request changes. Source changes are in `scripts/` and `patches/`.
 
 The source tree contains no signing secrets, device logs or Google Clock binaries.
 
