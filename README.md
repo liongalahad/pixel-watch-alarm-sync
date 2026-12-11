@@ -112,7 +112,7 @@ Replace all placeholders with the values shown on your devices. The pairing port
 
 ## Enable and test sync
 
-1. Open the patched Clock on both devices. Allow the watch notification prompt.
+1. Open the patched Alarm app on the watch. Starting with v0.1.1, it asks once when notification access is missing. Tap **Allow** in the Android dialog to enable Clock notifications. If you dismiss or decline the prompt, or use the v0.1.0 watch APK, enable notifications for the patched Alarm app in the watch's app notification settings.
 2. In the patched phone Clock, open **Settings → Alarms → Alarm sync**, select your watch and confirm sync.
 3. For automatic full-screen alarm controls, follow the permission instructions below.
 4. Create a new test alarm on the patched phone Clock. Verify that it appears on the watch, rings, opens the alarm screen when due, and that Stop works. Test Snooze separately.

@@ -57,6 +57,18 @@ dest = tree / 'smali/dev/codex/clocklab/AlarmLaunch.smali'
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text((root/'patches/AlarmLaunch.smali').read_text())
 (dest.parent/'ClockAlarmService.smali').write_text((root/'patches/ClockAlarmService.smali').read_text())
+# The Alarm launcher subclasses ShowAlarmsActivity. Request permission from
+# its foreground lifecycle so services and firing activities never prompt.
+if 'android:name="android.permission.POST_NOTIFICATIONS"' not in text:
+    raise SystemExit('expected watch notification permission declaration')
+alarm_list = tree / 'smali/com/google/android/wearable/deskclock/alarm/ShowAlarmsActivity.smali'
+code = alarm_list.read_text()
+old_resume = '.method protected final onResume()V\n    .locals 6\n\n    invoke-super {p0}, Lcg;->onResume()V'
+if code.count(old_resume) != 1:
+    raise SystemExit('unexpected watch Alarm activity resume hook')
+permission_request = '    invoke-static {p0}, Ldev/codex/clocklab/AlarmNotificationPermission;->requestOnce(Landroid/app/Activity;)V'
+alarm_list.write_text(code.replace(old_resume, old_resume+'\n\n'+permission_request, 1))
+(dest.parent/'AlarmNotificationPermission.smali').write_text((root/'patches/AlarmNotificationPermission.smali').read_text())
 # Clock periodically removes channels outside its built-in allowlist. Preserve
 # only our channel; otherwise its cleanup deletes the alarm notification.
 hpm = tree / 'smali/hpm.smali'
