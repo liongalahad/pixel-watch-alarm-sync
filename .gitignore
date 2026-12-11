@@ -1,0 +1,11 @@
+*.apk
+*.apks
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.pass
+.env
+__pycache__/
+out/
+work/
