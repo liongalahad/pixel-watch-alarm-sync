@@ -86,3 +86,5 @@ export CLOCK_KEY_ALIAS=clock-release
 ```
 
 The phone preparation changes the eligibility supplier for this exact build and renames selected app identifiers. The Wear OS preparation renames matching identifiers and applies the alarm launch, playback, and dismissal changes. Source changes are in `scripts/` and `patches/`. The source tree contains no signing secrets, device logs, or Google Clock binaries. Google Clock and Pixel Watch are Google products. This is an independent patch project.
+
+Locally rebuilt phone APKs omit the release's optional ART compiler profiles. Android can generate fresh profiles after installation. The release files retain the profiles from the device-tested build.

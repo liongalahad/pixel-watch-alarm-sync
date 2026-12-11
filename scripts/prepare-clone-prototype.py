@@ -32,6 +32,15 @@ for name in ('phone','watch'):
     for suffix in ('.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION','.permission.RECEIVE_ALERT_BROADCASTS'):
         replace(manifest,'"com.google.android.deskclock'+suffix+'"','"'+new+suffix+'"')
 
+# The separately signed clone must not claim Google's historical app names.
+phone_manifest = root / 'phone' / 'AndroidManifest.xml'
+for alias in ('com.android.alarmclock', 'com.android.deskclock'):
+    replace(phone_manifest, f'    <original-package android:name="{alias}"/>\n', '', 1)
+
+# Changing the DEX makes the optional compiler profile checksums stale.
+for profile in ('baseline.prof', 'baseline.profm'):
+    (root / 'phone' / 'assets' / 'dexopt' / profile).unlink(missing_ok=True)
+
 manifest=root/'watch/AndroidManifest.xml'
 for suffix in ('.READ_PERMISSION','.permission.REMOVE_ALARM','.permission.DEBUG','.permission.MUTATE_TIMER'):
     replace(manifest,'"com.google.android.wearable.deskclock'+suffix+'"','"'+new+'.wear'+suffix+'"')
