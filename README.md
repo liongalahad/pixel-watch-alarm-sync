@@ -54,18 +54,34 @@ Wear Installer 2 runs on your phone and uses wireless ADB to install APKs on the
    The verified method uses Android Platform Tools. Wear Installer 2 can install the APK, but its ability to grant this app-op has not been tested. [Android background activity launch rules](https://developer.android.com/guide/components/activities/secure-bal)
 
 3. Set a new test alarm in the patched phone Clock. Check that it appears on the watch, opens the alarm screen when due, and that Stop works. Test Snooze in a separate run.
-4. If you want to hide the duplicate original Clock after testing, the following optional command disables the stock watch app and its alarms without uninstalling it. Leave it enabled if you still rely on its alarms.
-
-   ```sh
-   adb -s WATCH_SERIAL shell pm disable-user --user 0 com.google.android.deskclock
-   ```
+4. After testing, optionally disable the original Clock on either device using the steps below.
 
 Turn off wireless debugging when you finish setup.
 
-## Restore the original watch Clock
+## Disable or restore the original Clock
+
+The original and patched Clocks have separate alarms. **Disabling an original Clock stops its alarms on that device**, but does not uninstall it or erase its data. First recreate any alarms you need in the patched Clock and test them. Disable each original separately; disabling one does not affect the other.
+
+On the phone, try **Settings → Apps → See all apps → Clock → Disable**. Select the original Clock, not the patched copy; labels may be identical. On the watch, check **Settings → Apps & notifications → App info → System apps → Clock → Disable**. Menu names vary, and the watch's Disable control may be unavailable or greyed out.
+
+Alternatively, connect both devices using the ADB setup above. Use `adb devices -l` to identify each device and substitute its actual serial; wireless serials and addresses can change:
 
 ```sh
+adb devices -l
+adb -s PHONE_SERIAL shell pm disable-user --user 0 com.google.android.deskclock
+adb -s WATCH_SERIAL shell pm disable-user --user 0 com.google.android.deskclock
+```
+
+To restore either original Clock:
+
+```sh
+adb -s PHONE_SERIAL shell pm enable --user 0 com.google.android.deskclock
 adb -s WATCH_SERIAL shell pm enable --user 0 com.google.android.deskclock
+```
+
+The watch clone's overlay access is separate from disabling the stock app. To revert that access when you no longer need it:
+
+```sh
 adb -s WATCH_SERIAL shell cmd appops set --user 0 dev.codex.clocklab SYSTEM_ALERT_WINDOW default
 ```
 
