@@ -1,4 +1,4 @@
-# Google Clock – Pixel Watch Alarm Sync (No Pixel Phone Required)
+# Pixel Watch Alarm Sync
 
 Enable Google Clock's built-in alarm synchronisation between a non-Pixel Android phone and a Google Pixel Watch.
 
@@ -44,11 +44,11 @@ Download both components from the **same release**.
 
 | File | Purpose |
 | --- | --- |
-| [Clock-Phone.zip](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.1/Clock-Phone.zip) | Android phone (base APK + xxhdpi split APK) |
-| [Clock-Watch.apk](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.1/Clock-Watch.apk) | Pixel Watch |
-| [SHA256SUMS](https://github.com/liongalahad/clock-sync-patches/releases/download/v0.1.1/SHA256SUMS) | Download integrity checks |
+| [Clock-Phone.zip](https://github.com/liongalahad/pixel-watch-alarm-sync/releases/download/v0.1.1/Clock-Phone.zip) | Android phone (base APK + xxhdpi split APK) |
+| [Clock-Watch.apk](https://github.com/liongalahad/pixel-watch-alarm-sync/releases/download/v0.1.1/Clock-Watch.apk) | Pixel Watch |
+| [SHA256SUMS](https://github.com/liongalahad/pixel-watch-alarm-sync/releases/download/v0.1.1/SHA256SUMS) | Download integrity checks |
 
-[All releases](https://github.com/liongalahad/clock-sync-patches/releases) · Current documented release: v0.1.1
+[All releases](https://github.com/liongalahad/pixel-watch-alarm-sync/releases) · Current documented release: v0.1.1
 
 Already using v0.1.0? Install the new watch APK over your existing patched watch app to keep its alarms. Both releases use the same signing certificate. The phone ZIP is identical, so you can keep the phone app installed.
 
@@ -218,7 +218,7 @@ Locally rebuilt phone APKs omit the release's optional ART compiler profiles. An
 
 ## Contributing and compatibility reports
 
-Report reproducible bugs or successful device combinations through [GitHub Issues](https://github.com/liongalahad/clock-sync-patches/issues). Include:
+Report reproducible bugs or successful device combinations through [GitHub Issues](https://github.com/liongalahad/pixel-watch-alarm-sync/issues). Include:
 
 - Phone model and Android version.
 - Watch model and Wear OS version.
