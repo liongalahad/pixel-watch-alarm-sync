@@ -1,6 +1,8 @@
 # Clock Sync Patches
 
-Experimental Google Clock alarm sync for an Android phone paired with a Pixel Watch. The patch enables the phone app's alarm-sync path and gives both patched apps the same package name and signing certificate. The watch patch supports opening Clock's existing full-screen alarm controls when Android permits the background launch. [Wear OS Data Layer identity requirements](https://developer.android.com/training/wearables/data/overview)
+Google officially offers Google Clock alarm sync on Pixel Watch 2 and later when paired with a Pixel phone. This project enables the same Clock alarm sync path on a non-Pixel Android phone paired with a Pixel Watch. It is experimental and supports the exact builds below. [Google Pixel Watch alarm sync requirements](https://support.google.com/googlepixelwatch/answer/13532591?hl=en)
+
+The patch enables the phone app's alarm-sync path and gives both patched apps the same package name and signing certificate. The watch patch supports opening Clock's existing full-screen alarm controls when Android permits the background launch. [Wear OS Data Layer identity requirements](https://developer.android.com/training/wearables/data/overview)
 
 The tested combination was a Motorola Edge 70 Fusion and Pixel Watch 2 LTE. The phone build is Google Clock **9.3 (1033234942)**, version code **76133280**, with an **xxhdpi** split. The Wear OS build is **6.13.126.996309516**, version code **60422050**, and requires API 37. Other APK versions, density splits, phones, and watches are unverified.
 
@@ -41,7 +43,7 @@ Wear Installer 2 runs on your phone and uses wireless ADB to install APKs on the
 
 ## Enable and test sync
 
-1. Open the patched Clock on both devices. Allow the watch notification prompt and enable **Alarm sync** in the patched phone Clock's settings.
+1. Open the patched Clock on both devices. Allow the watch notification prompt and open **Settings → Alarms → Alarm sync** in the patched phone Clock, then select your watch and confirm sync.
 2. To enable automatic full-screen alarms on the tested watch, grant **display over other apps** to the patched Clock. The verified method was this watch-side ADB command. This permission allows an app to draw over other apps, so grant it only to a build you trust.
 
    ```sh
